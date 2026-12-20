@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Arav Gupta — AI/ML Engineer</title>
+  <style>
+    :root { color-scheme: light; --page:#f3f5f7; --card:#fff; --ink:#17232d; --muted:#536575; --line:#d8e0e6; --accent:#176b68; --accent-ink:#fff; --chip:#e8f3f1; --glow:rgba(23,107,104,.12); }
+    :root[data-theme="dark"] { color-scheme: dark; --page:#10191f; --card:#18262e; --ink:#f0f6f7; --muted:#b5c6cd; --line:#344750; --accent:#76d6c8; --accent-ink:#10211f; --chip:#233b3d; --glow:rgba(118,214,200,.1); }
+    * { box-sizing:border-box; }
+    body { min-height:100vh; margin:0; display:grid; place-items:center; padding:28px; background:radial-gradient(ellipse at 50% 0,var(--glow),transparent 58%),var(--page); color:var(--ink); font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; transition:background-color .2s,color .2s; }
+    .shell { width:min(100%,480px); }
+    .topline { display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; color:var(--muted); font-size:.75rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+    .mark { display:flex; align-items:center; gap:9px; }
+    .mark::before { content:""; width:9px; height:9px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 4px var(--glow); }
+    button { min-height:44px; border:0; border-radius:12px; padding:0 16px; background:var(--accent); color:var(--accent-ink); font:inherit; font-weight:700; cursor:pointer; transition:transform .15s,filter .15s; }
+    button:hover { filter:brightness(1.08); } button:active { transform:scale(.98); }
+    button:focus-visible { outline:3px solid var(--ink); outline-offset:4px; }
+    .theme-toggle { display:grid; place-items:center; width:44px; min-height:44px; padding:0; border:1px solid var(--line); border-radius:50%; background:var(--card); color:var(--ink); }
+    .theme-toggle svg { width:19px; height:19px; }
+    .card { position:relative; overflow:hidden; padding:38px; border:1px solid var(--line); border-radius:26px; background:var(--card); box-shadow:0 22px 55px rgba(12,26,34,.1); }
+    .card::before { position:absolute; top:0; right:0; width:150px; height:150px; content:""; background:radial-gradient(circle at top right,var(--glow),transparent 70%); pointer-events:none; }
+    .avatar { display:grid; width:72px; height:72px; place-items:center; margin-bottom:27px; border:1px solid var(--line); border-radius:22px; background:var(--chip); color:var(--accent); font-size:1.5rem; font-weight:800; letter-spacing:-.06em; }
+    .eyebrow { margin:0 0 8px; color:var(--accent); font-size:.74rem; font-weight:800; letter-spacing:.13em; text-transform:uppercase; }
+    h1 { margin:0; font-size:clamp(2.35rem,9vw,3.25rem); line-height:1.04; letter-spacing:-.055em; }
+    .role { margin:12px 0 0; color:var(--muted); font-size:1.08rem; }
+    .divider { height:1px; margin:28px 0 24px; background:var(--line); }
+    h2 { margin:0 0 13px; font-size:.74rem; color:var(--muted); letter-spacing:.12em; text-transform:uppercase; }
+    .skills { display:flex; flex-wrap:wrap; gap:9px; margin:0; padding:0; list-style:none; }
+    .skills li { padding:7px 12px; border:1px solid var(--line); border-radius:999px; background:var(--chip); color:var(--ink); font-size:.87rem; font-weight:600; }
+    .contact { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-top:29px; }
+    .email { min-width:0; overflow-wrap:anywhere; color:var(--ink); font-size:.92rem; }
+    .email-label { display:block; margin-bottom:3px; color:var(--muted); font-size:.68rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; }
+    #copy-status { min-width:65px; text-align:center; }
+    @media(max-width:420px) { body { padding:18px; } .card { padding:28px 23px; border-radius:22px; } .contact { align-items:flex-start; flex-direction:column; } }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; } }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="topline"><span class="mark">Profile</span><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button></div>
+    <article class="card" aria-labelledby="name"><div class="avatar" id="initials" aria-hidden="true">AG</div><p class="eyebrow">Building intelligent systems</p><h1 id="name"></h1><p class="role" id="role"></p><div class="divider"></div><section aria-labelledby="skills-heading"><h2 id="skills-heading">Core skills</h2><ul class="skills" id="skills"></ul></section><div class="contact"><div class="email"><span class="email-label">Email</span><span id="email"></span></div><button id="copy-email" type="button" aria-label="Copy email address"><span id="copy-status" aria-live="polite" aria-atomic="true">Copy email</span></button></div></article>
+  </main>
+  <script>
+    const profile = { name: "Arav Gupta", role: "AI/ML Engineer", skills: ["Python", "Natural Language Processing", "Computer Vision"], email: "aravgupta2604@gmail.com" };
+    const root = document.documentElement;
+    const themeButton = document.getElementById("theme-toggle");
+    const themeIcon = document.getElementById("theme-icon");
+    const savedTheme = localStorage.getItem("profile-theme");
+    const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    let theme = savedTheme || (systemDark ? "dark" : "light");
+    function applyTheme() {
+      root.dataset.theme = theme;
+      const dark = theme === "dark";
+      themeButton.setAttribute("aria-pressed", String(dark));
+      themeButton.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+      themeIcon.innerHTML = dark ? '<path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"/>' : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>';
+    }
+    document.getElementById("name").textContent = profile.name;
+    document.getElementById("role").textContent = profile.role;
+    document.getElementById("initials").textContent = profile.name.split(" ").map(part => part[0]).join("");
+    document.getElementById("email").textContent = profile.email;
+    document.getElementById("skills").replaceChildren(...profile.skills.map(skill => { const item = document.createElement("li"); item.textContent = skill; return item; }));
+    applyTheme();
+    themeButton.addEventListener("click", () => { theme = theme === "dark" ? "light" : "dark"; localStorage.setItem("profile-theme", theme); applyTheme(); });
+    const copyButton = document.getElementById("copy-email");
+    const copyStatus = document.getElementById("copy-status");
+    let resetCopyTimer;
+    copyButton.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(profile.email);
+        copyStatus.textContent = "Copied";
+        clearTimeout(resetCopyTimer);
+        resetCopyTimer = setTimeout(() => { copyStatus.textContent = "Copy email"; }, 1800);
+      } catch {
+        copyStatus.textContent = "Copy unavailable";
+        clearTimeout(resetCopyTimer);
+        resetCopyTimer = setTimeout(() => { copyStatus.textContent = "Copy email"; }, 1800);
+      }
+    });
+  </script>
+</body>
+</html>
